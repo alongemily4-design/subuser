@@ -1,0 +1,233 @@
+</div>
+</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOR MY PERSON 🥹️🦋</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+          margin: 0;
+          font-family: 'Poppins', sans-serif;
+          background: linear-gradient(to bottom, #ffd6e8, #fff0f5);
+          overflow: hidden;
+          text-align: center;
+        }
+
+        h1 {
+          font-family: 'Great Vibes', cursive;
+          font-size: 3rem;
+          color: #d63384;
+        }
+
+        .container {
+          height: 100vh;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          flex-direction: column;
+        }
+
+        button {
+          padding: 10px 25px;
+          border: none;
+          background: #ff4d88;
+          color: white;
+          font-size: 1rem;
+          border-radius: 25px;
+          cursor: pointer;
+          transition: 0.3s;
+        }
+
+        button:hover {
+          background: #e6005c;
+        }
+
+        .envelope {
+          width: 150px;
+          height: 100px;
+          background: #ff99bb;
+          position: relative;
+          margin-top: 20px;
+          cursor: pointer;
+          transition: transform 0.5s;
+        }
+
+        .envelope:before {
+          content: "";
+          position: absolute;
+          top: -50px;
+          left: 0;
+          width: 0;
+          height: 0;
+          border-left: 75px solid transparent;
+          border-right: 75px solid transparent;
+          border-bottom: 50px solid #ff99bb;
+        }
+
+        .letter {
+          display: none;
+          max-width: 80%;
+          margin: 20px auto;
+          background: white;
+          padding: 20px;
+          border-radius: 15px;
+          box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+          text-align: center;
+        }
+
+        .heart {
+          position: absolute;
+          width: 20px;
+          height: 20px;
+          background: pink;
+          transform: rotate(45deg);
+          animation: float 6s infinite;
+        }
+
+        .heart:before,
+        .heart:after {
+          content: "";
+          width: 20px;
+          height: 20px;
+          background: pink;
+          border-radius: 50%;
+          position: absolute;
+        }
+
+        .heart:before { top: -10px; left: 0; }
+        .heart:after { left: -10px; top: 0; }
+
+        @keyframes float {
+          0% { bottom: -10px; opacity: 1; }
+          100% { bottom: 100%; opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Page 1 -->
+<div class="container" id="page1">
+    <h1>Hey... I made something for you</h1>
+    <button onclick="nextPage()">Open It</button>
+</div>
+
+<!-- Page 2 -->
+<div class="container" id="page2" style="display:none;">
+    <h1>Click the Envelope ✉️</h1>
+    <div class="envelope" onclick="openLetter()"></div>
+
+    <div class="letter" id="letter">
+        <h2>My Rose Anne</h2>
+        <p>
+            Nang ako’y iyong binitiwan,
+            Walang ibang sumagi sa isip kundi ikaw—
+            Hindi upang ikaw ay sukuan,
+            Hindi dahil ito ang aking nais,
+            Kundi dahil ito ang ipinangako sa isa’t isa.
+        </p>
+        <p>
+            Ang di-pagsuko, kahit ako’y pagod na,
+            Nananatili sa puso ko ang alaala mo,
+            Ikaw ang naging aking pahinga,
+            Sa gitna ng unos na aking dinaraanan.
+        </p>
+        <p>
+            Hindi man perpekto ang ating pagsasama,
+            Hindi iyon naging hadlang upang ako’y lumayo sa’yo,
+            Sapagkat ang pag-giliw ko’y tunay at hindi masukat,
+            Mahal kita nang malalim, na hindi maihahambing.
+
+        </p>
+        </p>
+
+        Kung sarili ko man ay napabayaan,
+        Ako’y nagsisisi sa bawat sandaling nagdaan,
+        Sapagkat hindi ko napansin, Na pati ang aking minamahal,
+        Ay unti-unting nagsawang magtiis.
+
+        </p>
+        </p>
+
+        Minsan, ikaw ang naging rason Ng aking patuloy na pananatili,
+        Ngunit tila ayaw ng tadhana Na tayo’y magtagal.
+
+        </p>
+
+        Ngunit muli kong kinilala ang aking sarili,
+        Sapagkat hindi ko muli magagampanan ang pagmamahal sa’yo,
+        Kung hindi ko muna bibigyang halaga ang aking sarili.
+
+        </p>
+        Hindi man perpekto ang tula,
+        Makitid man ang aking ulo,
+        Ang maipapangako ko lamang sa’yo Ay ang bawat salita— Tunay na nagmumula sa aking puso,
+        At bawat titik ay aking nararamdaman.
+
+    </div>
+</div>
+
+<!-- Hidden YouTube Music -->
+<div id="musicPlayer" style="display:none;">
+    <iframe id="ytplayer" width="0" height="0"
+            src="https://www.youtube.com/embed/DJ8z7V8iGaE?controls=0&loop=1&playlist=DJ8z7V8iGaE"
+            frameborder="0"
+            allow="autoplay; encrypted-media">
+    </iframe>
+</div>
+</div>
+
+<script>
+    let musicStarted = false;
+
+    function nextPage() {
+        document.getElementById("page1").style.display = "none";
+        document.getElementById("page2").style.display = "flex";
+
+        // Show the hidden iframe
+        document.getElementById("musicPlayer").style.display = "block";
+
+        // Wait for user interaction to start music (autoplay-safe)
+        if (!musicStarted) {
+            document.body.addEventListener("click", startMusic, {once:true});
+        }
+    }
+
+    function startMusic() {
+        const iframe = document.getElementById("ytplayer");
+        // Add autoplay param after interaction
+        iframe.src += "&autoplay=1";
+        musicStarted = true;
+    }
+
+    function openLetter() {
+        const letter = document.getElementById("letter");
+        letter.style.display = "block";
+        letter.style.opacity = "0";
+        letter.style.transform = "translateY(20px)";
+        setTimeout(() => {
+            letter.style.transition = "all 0.8s ease";
+            letter.style.opacity = "1";
+            letter.style.transform = "translateY(0)";
+        }, 100);
+    }
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createHeart, 500);
+
+</script>
+
+</body>
+</html>
